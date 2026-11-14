@@ -2,12 +2,11 @@ using System.Collections.Immutable;
 using Waddamburo.Catalog;
 using Waddamburo.Formats.Lmb;
 using Waddamburo.Game.Gameplay;
-using Waddamburo.Game.Lumen;
 using Waddamburo.Game.SongSelect;
 using Waddamburo.Lumen.Rendering;
 using Waddamburo.Lumen.Runtime;
 
-namespace Waddamburo.Game.Tests;
+namespace Waddamburo.Skins.Green.Tests;
 
 public sealed class SongSelectVoiceTests
 {

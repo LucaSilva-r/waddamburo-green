@@ -1,6 +1,7 @@
+using Waddamburo.Game.Scores;
 using Waddamburo.Lumen.Runtime;
 
-namespace Waddamburo.Game.Lumen;
+namespace Waddamburo.Skins.Green;
 
 public enum IndicatorPartsScene
 {
@@ -133,14 +134,14 @@ public sealed class IndicatorParts(IndicatorPartsScene scene, bool countdown)
     }
 
     /// <summary>A card was read: its name goes on the centre board (SetPlayer 2), shown by <see cref="FadeInCardName"/>.</summary>
-    public void ShowCardName(string name, Scores.ScoreProfile? card = null)
+    public void ShowCardName(string name, ScoreProfile? card = null)
     {
         if (_nameBoards.Count > 0)
             GuestNameBoard.Show(_nameBoards[0], 2, name, visible: false, profile: card);
     }
 
     /// <summary>Home setup: the choice on a drum's stand changed; its board shows that profile's title (no fade).</summary>
-    public void RetitleEntryName(int side, Scores.ScoreProfile profile)
+    public void RetitleEntryName(int side, ScoreProfile profile)
     {
         if (_nameBoards.Count >= 3)
             GuestNameBoard.Show(_nameBoards[1 + side], side, "", profile: profile);
@@ -157,7 +158,7 @@ public sealed class IndicatorParts(IndicatorPartsScene scene, bool countdown)
     /// EntryData(side): the card's name moves to that drum's board, greyed until that player joins
     /// (<see cref="UncoverEntryName"/>).
     /// </summary>
-    public void ShowEntryName(int side, string name, bool joined, Scores.ScoreProfile? profile = null)
+    public void ShowEntryName(int side, string name, bool joined, ScoreProfile? profile = null)
     {
         if (_nameBoards.Count < 3)
             return;

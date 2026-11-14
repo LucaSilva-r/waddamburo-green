@@ -1,7 +1,9 @@
+using Waddamburo.Game.Gameplay;
+using Waddamburo.Game.Scores;
 using Waddamburo.Lumen.Rendering;
 using Waddamburo.Lumen.Runtime;
 
-namespace Waddamburo.Game.Lumen;
+namespace Waddamburo.Skins.Green;
 
 /// <summary>The player_name board calls the game makes for a player (traced call sequence).</summary>
 public static class GuestNameBoard
@@ -12,16 +14,16 @@ public static class GuestNameBoard
     /// The title and plate are the side's profile's, or <paramref name="profile"/>'s (a card not yet on a side).
     /// </summary>
     public static void Show(LumenPlayer board, int side, string? name = null, bool visible = true, bool cover = false,
-        Scores.ScoreProfile? profile = null)
+        ScoreProfile? profile = null)
     {
         ArgumentNullException.ThrowIfNull(board);
-        name ??= Gameplay.TaikoGuest.Name(side);
+        name ??= TaikoGuest.Name(side);
         call(board, "SetPlayer", number(side));
         call(board, "SetKinotake", number(-1));
-        call(board, "SetTitleName", LumenHostValue.FromString(profile is null ? Gameplay.TaikoGuest.Title(side) : profile.Title ?? ""));
-        call(board, "SetTitlePanelID", number(profile is null ? Gameplay.TaikoGuest.TitlePlate(side) : profile.TitlePlate));
-        var rank = side == 2 ? 0 : profile?.DisplayDanRank ?? Gameplay.TaikoGuest.DanRank(side);
-        var gold = rank > 0 && (profile?.DanGold ?? Gameplay.TaikoGuest.DanGold(side));
+        call(board, "SetTitleName", LumenHostValue.FromString(profile is null ? TaikoGuest.Title(side) : profile.Title ?? ""));
+        call(board, "SetTitlePanelID", number(profile is null ? TaikoGuest.TitlePlate(side) : profile.TitlePlate));
+        var rank = side == 2 ? 0 : profile?.DisplayDanRank ?? TaikoGuest.DanRank(side);
+        var gold = rank > 0 && (profile?.DanGold ?? TaikoGuest.DanGold(side));
         call(board, "SetDani", number(rank), LumenHostValue.FromBoolean(gold));
         // Cover: greyed, a card given to a drum that has not joined yet (traced session13-card).
         call(board, "SetCover", LumenHostValue.FromBoolean(cover));
@@ -88,7 +90,7 @@ public static class SpeedText
 
     public static LumenNativeSurfaceKey? Key(int index, LumenNativeSurfacePlacement box) => index <= 0 ? null
         : new(string.Create(System.Globalization.CultureInfo.InvariantCulture,
-            $"{Prefix}{(int)Math.Round(box.Width)}x{(int)Math.Round(box.Height)}:{Gameplay.TaikoPlayOptions.SpeedText(index)}"));
+            $"{Prefix}{(int)Math.Round(box.Width)}x{(int)Math.Round(box.Height)}:{TaikoPlayOptions.SpeedText(index)}"));
 
     public static bool TryParse(LumenNativeSurfaceKey key, out int width, out int height, out string text)
     {

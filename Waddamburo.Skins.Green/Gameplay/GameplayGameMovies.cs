@@ -2,7 +2,7 @@ using Waddamburo.Game.Dan;
 using Waddamburo.Game.Gameplay;
 using Waddamburo.Lumen.Runtime;
 
-namespace Waddamburo.App.Gameplay;
+namespace Waddamburo.Skins.Green.Gameplay;
 
 /// <summary>
 /// The adapter for one drum's gameplay movies when they are the game's own (movie-provider-design.md, "The game's
@@ -16,7 +16,7 @@ namespace Waddamburo.App.Gameplay;
 /// balloon and the kusudama (TaikoLongNotePresentation calls them, and skips one of ours), and the label jumps
 /// that are the lane's drawing itself (hit flashes, judgement words, note faces).
 /// </remarks>
-internal sealed class GameplayGameMovies(
+public sealed class GameplayGameMovies(
     LumenPlayer board, LumenPlayer? gauge, Func<int> gaugeSegments, LumenPlayer? scoreAdd, LumenPlayer comboBonus,
     LumenPlayer? gaugeFire, LumenPlayer? goGoSplash, LumenPlayer? banner, LumenPlayer target, LumenPlayer? bubble,
     LumenPlayer? danPanel)

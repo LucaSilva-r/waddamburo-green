@@ -4,7 +4,7 @@ using Waddamburo.Game.Scores;
 using Waddamburo.Lumen.Rendering;
 using Waddamburo.Lumen.Runtime;
 
-namespace Waddamburo.Game.Lumen;
+namespace Waddamburo.Skins.Green;
 
 /// <summary>
 /// Player entry as the game drives it (traced free-play guest flow, research/traces): the entry
