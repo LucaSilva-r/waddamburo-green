@@ -13,7 +13,7 @@ public sealed partial class SkinScenesShippedTests
     [InlineData(2)]
     public void GreenLibraryArtExistsAndDecodesForEveryDestination(int scale)
     {
-        var root = Path.Combine(Path.GetDirectoryName(Movies())!, "skins", "green", "song_select", "libraries");
+        var root = Path.Combine(Path.GetDirectoryName(Movies())!, "games", "green", "skin", "song_select", "libraries");
         var folders = Enum.GetNames<Waddamburo.Catalog.SongSourceKind>().Concat(["Search", "Group", "Sort"]);
         foreach (var source in folders)
         {
@@ -2248,7 +2248,7 @@ public sealed partial class SkinScenesShippedTests
               }
             }
             """;
-        var script = File.ReadAllText(Path.Combine(Path.GetDirectoryName(Movies())!, "skins", "green", screen, "main.as"));
+        var script = File.ReadAllText(Path.Combine(Path.GetDirectoryName(Movies())!, "games", "green", "skin", screen, "main.as"));
         var data = MoviePackage.Assemble(movie, _ => "stop();");
         var definition = LmbSemanticReader.Read(LmbFile.Parse(data.Lmb), validationContext: new LmbSemanticValidationContext(1)).Value;
         // The first frame runs in the constructor, before providers attach.
@@ -2262,7 +2262,7 @@ public sealed partial class SkinScenesShippedTests
 
     [Theory]
     [InlineData("movies")]
-    [InlineData("skins/green")]
+    [InlineData("games/green/skin")]
     public void ReplayChoicesUseThePausePage(string skin)
     {
         var root = Path.Combine(Path.GetDirectoryName(Movies())!, skin, "indicator");
@@ -2301,7 +2301,7 @@ public sealed partial class SkinScenesShippedTests
     [Fact]
     public void GreenConfirmationCentresTheMessageAndPreservesLabelProportions()
     {
-        var folder = Path.Combine(Path.GetDirectoryName(Movies())!, "skins", "green", "indicator", "settings");
+        var folder = Path.Combine(Path.GetDirectoryName(Movies())!, "games", "green", "skin", "indicator", "settings");
         var movie = assemble(folder);
         var read = LmbSemanticReader.Read(LmbFile.Parse(movie.Lmb),
             validationContext: new LmbSemanticValidationContext(movie.TextureFiles.Length));
@@ -2329,7 +2329,7 @@ public sealed partial class SkinScenesShippedTests
 
     [Theory]
     [InlineData("movies", 1137, 221, 46)]
-    [InlineData("skins/green", 1201, 241, 60)]
+    [InlineData("games/green/skin", 1201, 241, 60)]
     public void LeaderboardLinksTakeOnlyTheirOwnTaps(string skin, int x, int y, int step)
     {
         var folder = Path.Combine(Path.GetDirectoryName(Movies())!, skin, "indicator", "scores");

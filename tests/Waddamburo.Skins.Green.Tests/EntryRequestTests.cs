@@ -49,9 +49,9 @@ public sealed partial class EntryRequestTests : IDisposable
     private static string scripts()
     {
         var directory = AppContext.BaseDirectory;
-        while (!File.Exists(Path.Combine(directory, "skins", "green", "entry", "main.as")))
+        while (!File.Exists(Path.Combine(directory, "games", "green", "skin", "entry", "main.as")))
             directory = Path.GetDirectoryName(directory)!;
-        return Path.Combine(directory, "skins", "green");
+        return Path.Combine(directory, "games", "green", "skin");
     }
 
     [Fact]

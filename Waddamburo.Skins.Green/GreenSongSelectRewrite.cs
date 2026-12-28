@@ -5,7 +5,7 @@ namespace Waddamburo.Skins.Green;
 
 /// <summary>
 /// Green's song select rewritten: the installed song_select.lm's timelines driven by our script
-/// (skins/green/song_select/main.as) on the engine's song-select providers instead of the movie's own code.
+/// (games/green/skin/song_select/main.as) on the engine's song-select providers instead of the movie's own code.
 /// </summary>
 public static class GreenSongSelectRewrite
 {

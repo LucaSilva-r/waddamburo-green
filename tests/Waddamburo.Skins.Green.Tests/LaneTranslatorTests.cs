@@ -2,7 +2,7 @@ using Waddamburo.Lumen.Runtime;
 
 namespace Waddamburo.Skins.Green.Tests;
 
-// The gameplay lane's translators (skins/green/enso).
+// The gameplay lane's translators (games/green/skin/enso).
 public sealed partial class TranslatorTests
 {
     private static LumenHostValue n(double value) => LumenHostValue.FromNumber(value);

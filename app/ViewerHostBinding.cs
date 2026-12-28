@@ -4,7 +4,7 @@ namespace Waddamburo.App.Frontends;
 
 /// <summary>
 /// The Lumen object for the movie viewer: a game's movie takes its in-game path, and what it calls is written to the
-/// console. Nothing is played: in the game the screens' translators (skins/green) answer.
+/// console. Nothing is played: in the game the screens' translators (games/green/skin) answer.
 /// </summary>
 internal sealed class ViewerHostBinding : ILumenHostBinding
 {

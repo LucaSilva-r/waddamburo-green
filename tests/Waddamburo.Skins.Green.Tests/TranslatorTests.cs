@@ -113,7 +113,7 @@ public sealed partial class TranslatorTests
             };
         }
         foreach (var part in new[] { screen, "shared" })
-            movie = MovieRescript.Translate(movie, File.ReadAllText(Path.Combine(root(), "skins", "green", part, "translate.as")), part);
+            movie = MovieRescript.Translate(movie, File.ReadAllText(Path.Combine(root(), "games", "green", "skin", part, "translate.as")), part);
         var player = new LumenPlayer(movie, 1280, 720)
         {
             RequestHandler = (name, arguments) =>
@@ -137,7 +137,7 @@ public sealed partial class TranslatorTests
     private static string root()
     {
         var folder = new DirectoryInfo(AppContext.BaseDirectory);
-        while (!Directory.Exists(Path.Combine(folder!.FullName, "skins", "green")))
+        while (!Directory.Exists(Path.Combine(folder!.FullName, "games", "green", "skin")))
             folder = folder.Parent;
         return folder.FullName;
     }

@@ -12,10 +12,10 @@
     <PackageReference Include="xunit.runner.visualstudio" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="../../src/Waddamburo.Skins.Green/Waddamburo.Skins.Green.csproj" />
+    <ProjectReference Include="../../Waddamburo.Skins.Green/Waddamburo.Skins.Green.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="../Waddamburo.Game.Tests/TestMovies.cs" Link="TestMovies.cs" />
+    <Compile Include="../../../../tests/Waddamburo.Game.Tests/TestMovies.cs" Link="TestMovies.cs" />
   </ItemGroup>
   <ItemGroup>
     <Using Include="Xunit" />

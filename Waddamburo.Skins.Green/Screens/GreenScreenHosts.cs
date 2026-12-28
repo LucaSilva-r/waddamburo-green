@@ -503,7 +503,7 @@ public sealed class GreenScreenHosts(
     /// <summary>AI battle's intermediate levels per song (below かんたん, ふつう, むずかしい, おに).</summary>
     public Func<SongDescriptor, int[]>? SupportCounts { get; init; }
 
-    // The game's results movies, told by our translator (skins/green/result/translate.as). AI battle's show the player's play
+    // The game's results movies, told by our translator (games/green/skin/result/translate.as). AI battle's show the player's play
     // only (AI-don's lane is not shown); closing them starts the sections'.
     private LumenLayerHost resultHost(bool aiBattle)
     {
@@ -524,7 +524,7 @@ public sealed class GreenScreenHosts(
     }
 
     /// <summary>
-    /// A movie of the game's with a translator of ours in front of its code (skins/green/&lt;screen&gt;/translate.as): Don-chan
+    /// A movie of the game's with a translator of ours in front of its code (games/green/skin/&lt;screen&gt;/translate.as): Don-chan
     /// on its stage, the requests every translator may make and the screen's own, what the screen knows, and the word to
     /// start. It is over when _global.isAllEnd is set.
     /// </summary>

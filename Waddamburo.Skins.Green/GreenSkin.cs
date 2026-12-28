@@ -48,7 +48,7 @@ public sealed class GreenSkin : ISkin
     /// <summary>Our entry script for the installed timelines (Green only; null on other frontends).</summary>
     public string? EntryScript { get; set; }
 
-    /// <summary>Our translator for a screen of the game's (skins/green/&lt;screen&gt;/translate.as): null when there is none.</summary>
+    /// <summary>Our translator for a screen of the game's (games/green/skin/&lt;screen&gt;/translate.as): null when there is none.</summary>
     public Func<string, string?>? Translator { get; set; }
 
     // The game's movies told and answered by a translator of ours, their own code whole: movie -> its folder.

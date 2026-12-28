@@ -9,7 +9,7 @@ namespace Waddamburo.Skins.Green.Gameplay;
 /// What is left of one drum's gameplay movies' driving in C#: the notes (their combo faces, and the long notes' own calls:
 /// level01, SetWidth, OnUpdate, HitAction), which the engine makes and steps many of a frame, and the player's hidden
 /// effects inside the movies. Everything the lane tells its other movies goes through their translators
-/// (skins/green/enso); the game's flight pool is TaikoHitFlights beside this.
+/// (games/green/skin/enso); the game's flight pool is TaikoHitFlights beside this.
 /// </summary>
 public sealed class GameplayGameMovies(LumenPlayer board, LumenPlayer target, LumenPlayer judgement) : ITaikoLongNoteMovies
 {

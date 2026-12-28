@@ -6,7 +6,7 @@ namespace Waddamburo.Skins.Green;
 
 /// <summary>
 /// The folders Green has no art for, in colours of their own: the libraries, search, Group and Sort (their pictures are
-/// in skins/green/song_select/libraries) and the player's folders (box.def, osu! groups, Wii discs).
+/// in games/green/skin/song_select/libraries) and the player's folders (box.def, osu! groups, Wii discs).
 /// </summary>
 public static class GreenLibraryArt
 {

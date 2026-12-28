@@ -153,7 +153,7 @@ internal sealed class CreditEndFlow(GameShell shell, GameplayFlow gameplay) : Fl
         return FlowScenes.GameOver;
     }
 
-    // The revival keeps the left player's movie setup (skins/green/retry_game), so a right-drum
+    // The revival keeps the left player's movie setup (games/green/skin/retry_game), so a right-drum
     // player's Z/X/C/V drive it as D/F/J/K; the left drum is not theirs.
     public override SdlKeyboardSnapshot MapKeys(SdlKeyboardSnapshot keys)
     {

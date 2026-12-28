@@ -6,7 +6,7 @@ using Waddamburo.Lumen.Runtime;
 
 namespace Waddamburo.Skins.Green;
 
-/// <summary>Tells one of the game's name boards its player (skins/green/player_name/translate.as makes the movie's calls).</summary>
+/// <summary>Tells one of the game's name boards its player (games/green/skin/player_name/translate.as makes the movie's calls).</summary>
 public static class GuestNameBoard
 {
     /// <summary>

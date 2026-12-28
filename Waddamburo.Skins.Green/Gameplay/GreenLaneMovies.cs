@@ -6,7 +6,7 @@ using Waddamburo.Lumen.Runtime;
 namespace Waddamburo.Skins.Green.Gameplay;
 
 /// <summary>
-/// A lane's game movies: their translators (skins/green/enso) hear the lane themselves; only the notes and the
+/// A lane's game movies: their translators (games/green/skin/enso) hear the lane themselves; only the notes and the
 /// hidden effects are here (GameplayGameMovies).
 /// </summary>
 public sealed class GreenLaneMovies : ILaneMovies

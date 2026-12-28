@@ -10,7 +10,7 @@ namespace Waddamburo.Skins.Green;
 
 /// <summary>
 /// Player entry (traced free-play guest flow, research/traces) for our entry script on the movie's timelines
-/// (skins/green/entry/main.as): what it reads from the provider and asks for, its countdown (shown by the indicator
+/// (games/green/skin/entry/main.as): what it reads from the provider and asks for, its countdown (shown by the indicator
 /// parts) and what the game does when a player joins. One instance per loaded entry scene.
 /// </summary>
 public sealed class EntrySceneHost : IEntryScreen, ILumenHostBinding, IDisposable
