@@ -18,6 +18,8 @@ _global.SETTINGS = 3; // boards before the courses: back, play options, drum sou
 _global.SETTING_SHIFT = 12; // a cursor on a settings board sits this far left of it
 _global.MOVE_TIME = 5; // frames a cursor takes to the next board
 _global.BUMP_WAIT = 5; // frames a right ka at the end holds the cursor
+_global.TURNER_X = -188; // touch's button for them, under the settings boards (the title is on the right)
+_global.TURNER_Y = 130;
 _global.SECRET_PRESSES = 10; // right ka at the end that open oni, then switch ura
 _global.COURSE_FADE = 10;
 _global.COURSE_TITLE_HOLD = 30;
@@ -261,7 +263,7 @@ class GreenSongSelect extends MovieClip {
     var supportCourse; var supportLevel; var ai;
 
     var pageHeld;
-    var toolbar; var songFocused; var stars; var drums; var sent;
+    var toolbar; var turner; var songFocused; var stars; var drums; var sent;
 
     function updateToolbar() {
         var l = this.list;
@@ -293,6 +295,27 @@ class GreenSongSelect extends MovieClip {
         }
         bar._visible = true;
         bar._x = right - 640;
+    }
+
+    // Touch has no right ka to push past the last board with: a button opens oni or turns the boards to ura.
+    function updateTurner() {
+        var shown = this.mode == "course" && Wd.get("select.toolbar") > 0 && Wd.get("timer.left") != 0 && this.turnerOf() >= 0;
+        if (this.turner == undefined) {
+            if (!shown) return;
+            this.turner = this.createEmptyMovieClip("songTool_courses.turn", 11999);
+        }
+        this.turner._visible = shown;
+        this.turner._x = TURNER_X;
+        this.turner._y = TURNER_Y;
+    }
+
+    // The player whose cursor the button moves; -1 when there is nothing behind the boards, or not now.
+    function turnerOf() {
+        if (SONG.paged || this.rowBusy || this.expiring) return -1;
+        var behind = !this.maniaOpen;
+        for (var c = 0; c < 4; c++) if (SONG.stars[c] > 0 && SONG.stars[c + 4] > 0) behind = true;
+        var p = this.state[0] == "out" || this.state[0] == "end" ? 1 : 0;
+        return behind && this.state[p] == "course" && this.cursorState[p] != "decided" ? p : -1;
     }
 
     function toolAt() {
@@ -379,10 +402,12 @@ class GreenSongSelect extends MovieClip {
             this.ranks.browse(this.list);
             this.stars.browse(this.list);
             this.updateToolbar();
+            this.updateTurner();
             return;
         }
         // Change root pages on the tick after the widening panel finishes.
         this.updateToolbar();
+        this.updateTurner();
         if (this.mode == "stars") return this.stars.frame();
         if (this.mode == "confirm") {
             if (--this.confirmTicks == 0) this.beginSong();
@@ -1061,6 +1086,11 @@ class GreenSongSelect extends MovieClip {
         if (arrow != 0) {
             Wd.request("sound.play", "ui.ka", p + 1);
             return this.turnPage(p, arrow);
+        }
+        if (this.turner._visible && Math.abs(x - this.turner._x) < 40 && Math.abs(y - this.turner._y) < 40) {
+            if (this.turnerOf() != p) return;
+            Wd.request("sound.play", "ui.ka", p + 1);
+            return this.maniaOpen ? this.switchUra() : this.openMania(p);
         }
         if (y > 200) return;
         for (var i = 0; i < SETTINGS + (this.maniaOpen ? 4 : 3); i++) {
