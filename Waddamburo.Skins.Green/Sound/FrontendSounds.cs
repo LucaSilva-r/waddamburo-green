@@ -1,6 +1,4 @@
-using System.Collections.Immutable;
 using Waddamburo.Game.Sound;
-using Waddamburo.Lumen.Runtime;
 
 namespace Waddamburo.Skins.Green.Sound;
 
@@ -10,57 +8,6 @@ namespace Waddamburo.Skins.Green.Sound;
 /// </summary>
 public sealed class FrontendSounds(GreenSounds bank) : ISongSelectSoundController
 {
-    /// <summary>Entry's sound calls.</summary>
-    public void RequestSound(LumenFrontendSoundRequest request)
-    {
-        switch (request.Kind)
-        {
-            case LumenFrontendSoundRequestKind.Effect:
-                playBankCue(request.Arguments);
-                break;
-            case LumenFrontendSoundRequestKind.SystemEffect:
-                playEntrySystemEffect(request.Arguments);
-                break;
-            case LumenFrontendSoundRequestKind.LoopVoice:
-                bank.ReplayLatestVoice();
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(request));
-        }
-    }
-
-    public void RequestSound(SongSelectSoundRequest request)
-    {
-        switch (request.Kind)
-        {
-            case SongSelectSoundRequestKind.Effect:
-                playBankCue(request.Arguments);
-                break;
-            case SongSelectSoundRequestKind.LoopVoice:
-                bank.ReplayLatestVoice();
-                break;
-            case SongSelectSoundRequestKind.SystemEffect:
-                GreenSounds.TraceUnmapped(request.Kind.ToString(), request.Arguments);
-                break;
-            case SongSelectSoundRequestKind.PlayerEffect:
-                playPlayerEffect(request.Arguments);
-                break;
-            case SongSelectSoundRequestKind.TonePreview:
-                playTonePreview(request.Arguments);
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(request));
-        }
-    }
-
-    private void playTonePreview(ImmutableArray<LumenHostValue> arguments)
-    {
-        if (!GreenSounds.TryInteger(arguments, 0, out var bankId) || !GreenSounds.TryInteger(arguments, 1, out var tone)
-            || bankId is < 7 or > 9 || tone < 0)
-            return;
-        PreviewTone(tone, bankId == 7 ? null : bankId - 8);
-    }
-
     // Some installs have a single cue for each of the first six tones. The five-tone banks
     // pair a don with a delayed ka. Interrupt only this drum's previous preview.
     public void PreviewTone(int tone, int? side)
@@ -130,63 +77,4 @@ public sealed class FrontendSounds(GreenSounds bank) : ISongSelectSoundControlle
     public static int? FeatureVoice(string? featureArt) =>
         featureArt is { } art && art.StartsWith("S11100-1:", StringComparison.Ordinal)
             && int.TryParse(art.AsSpan("S11100-1:".Length), out var index) && index >= 0 ? 13 + index : null;
-
-    public void StopVoice(int cue) => bank.StopVoice(cue);
-
-    private void playBankCue(ImmutableArray<LumenHostValue> arguments)
-    {
-        if (!GreenSounds.TryInteger(arguments, 0, out var bankId) || !GreenSounds.TryInteger(arguments, 1, out var cueId)
-            || cueId < 0 || !bank.TryGetBankName(bankId, out var bankName))
-        {
-            GreenSounds.TraceUnmapped("Effect", arguments);
-            return;
-        }
-        bank.Play(bankName, cueId);
-    }
-
-    private void playPlayerEffect(ImmutableArray<LumenHostValue> arguments)
-    {
-        if (!GreenSounds.TryInteger(arguments, 0, out _) || !GreenSounds.TryInteger(arguments, 1, out var hitKind))
-        {
-            GreenSounds.TraceUnmapped("PlayerEffect", arguments);
-            return;
-        }
-        int? cue = hitKind switch
-        {
-            0 => 0, // Don
-            1 => 3, // Ka
-            2 => 6, // Close-folder substitution
-            12 => 12, // SE_ERROR: a board that can't be decided (traced session37)
-            _ => null,
-        };
-        if (cue is { } value)
-            bank.Play("SE_COM", value, SoundBus.Drum);
-        else
-            GreenSounds.TraceUnmapped("PlayerEffect", arguments);
-    }
-
-    private void playEntrySystemEffect(ImmutableArray<LumenHostValue> arguments)
-    {
-        if (!GreenSounds.TryInteger(arguments, 0, out var group) || !GreenSounds.TryInteger(arguments, 1, out var hitKind)
-            || group is not (0 or 1))
-        {
-            GreenSounds.TraceUnmapped("SystemEffect", arguments);
-            return;
-        }
-        var cue = EntryDrumCue(group, hitKind);
-        if (cue is { } value)
-            bank.Play("SE_COM", value, SoundBus.Drum);
-        else
-            GreenSounds.TraceUnmapped("SystemEffect", arguments);
-    }
-
-    // Entry uses the side-specific Don and Ka cues. Song Select uses the centred pair.
-    public static int? EntryDrumCue(int side, int hitKind) => (side, hitKind) switch
-    {
-        (0, 0) => 1,
-        (1, 0) => 2,
-        (0, 1) => 4,
-        (1, 1) => 5,
-        _ => null,
-    };
 }
