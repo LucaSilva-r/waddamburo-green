@@ -16,7 +16,8 @@ public sealed class GreenScreens : IScreenCompositions
     public SceneDefinition DaniSelect(int side) => GreenScenes.DaniSelectScene(side);
 
     public SceneDefinition Gameplay(Waddamburo.Game.Flow.SceneId id, Random random, Waddamburo.Formats.Layout.EnsoLayout layout,
-        GameplaySceneComposition.ThemedSkin? theme = null, int side = 0, bool twoPlayers = false, bool dojo = false) =>
+        GameplaySceneComposition.ThemedSkin? theme = null, int side = 0, bool twoPlayers = false, bool dojo = false,
+        Waddamburo.Catalog.SongKey? song = null) =>
         GameplaySceneComposition.Create(id, random, layout, theme, side, twoPlayers, dojo);
 
     public SceneDefinition Results => GreenScenes.Results;
