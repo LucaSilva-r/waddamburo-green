@@ -87,6 +87,14 @@
             && Wd.get("result.cleared", 1) != Wd.get("result.cleared", 2) ? 1 : 0;
     }
 
+    // At home the song number ("1曲目") says nothing: hidden once the movie has made it.
+    _root.createEmptyMovieClip("translatorTimer", 99999).onEnterFrame = function() {
+        var number = _root.main.black_borders.song_info_num;
+        if (number == undefined) return;
+        if (Wd.get("timer.shown") == false) number._visible = false;
+        this.onEnterFrame = undefined;
+    };
+
     Wd.on("screen.ready", function() {
         ai = Wd.get("result.mode") == "ai";
         played = [];
