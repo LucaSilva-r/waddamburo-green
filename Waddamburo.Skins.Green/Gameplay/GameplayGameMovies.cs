@@ -14,21 +14,21 @@ namespace Waddamburo.Skins.Green.Gameplay;
 public sealed class GameplayGameMovies(LumenPlayer board, LumenPlayer target, LumenPlayer judgement) : ITaikoLongNoteMovies
 {
     private static readonly string[] DrumLights = ["taiko/left_don", "taiko/right_don", "taiko/left_katsu", "taiko/right_katsu"];
-    private GreenVisual? _hidden;
-    private GreenVisual _word;
+    private GameplayVisual? _hidden;
+    private GameplayVisual _word;
     private int _combo;
-    private int faceCombo => _hidden?.HasFlag(GreenVisual.NoteMotion) == true ? 0 : _combo;
+    private int faceCombo => _hidden?.HasFlag(GameplayVisual.NoteMotion) == true ? 0 : _combo;
 
-    public void SetHiddenVisuals(GreenVisual hidden)
+    public void SetHiddenVisuals(GameplayVisual hidden)
     {
         if (_hidden == hidden) return;
         _hidden = hidden;
         // These effects share a movie with the hit target. The target itself must stay visible.
-        target.SetInstanceHidden("hit_effect", hidden.HasFlag(GreenVisual.HitRings));
-        target.SetInstanceHidden("effect", hidden.HasFlag(GreenVisual.Flashes));
-        target.SetInstanceHidden("gogo", hidden.HasFlag(GreenVisual.GoGo));
+        target.SetInstanceHidden("hit_effect", hidden.HasFlag(GameplayVisual.HitRings));
+        target.SetInstanceHidden("effect", hidden.HasFlag(GameplayVisual.Flashes));
+        target.SetInstanceHidden("gogo", hidden.HasFlag(GameplayVisual.GoGo));
         judgement.Hidden = (hidden & _word) != 0;
-        foreach (var light in DrumLights) board.SetInstanceHidden(light, hidden.HasFlag(GreenVisual.DrumLights));
+        foreach (var light in DrumLights) board.SetInstanceHidden(light, hidden.HasFlag(GameplayVisual.DrumLights));
     }
 
     /// <summary>The game's dan panel: a challenge course's level art in its corner.</summary>
@@ -48,7 +48,7 @@ public sealed class GameplayGameMovies(LumenPlayer board, LumenPlayer target, Lu
     {
         if (name != "note.shown") return;
         // The player may hide each judgement's word.
-        _word = arguments[0].AsString() switch { "good" => GreenVisual.Great, "ok" => GreenVisual.Good, _ => GreenVisual.Miss };
+        _word = arguments[0].AsString() switch { "good" => GameplayVisual.Great, "ok" => GameplayVisual.Good, _ => GameplayVisual.Miss };
         judgement.Hidden = (_hidden.GetValueOrDefault() & _word) != 0;
     }
 

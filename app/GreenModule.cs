@@ -24,7 +24,7 @@ internal sealed class GreenModule : FrontendModule
         AiBattle: true, Rewards: true)
     {
         TakesPointer = false, // ponytail: its screens keep the old mouse and the touch drum until they get touch layouts
-        Layouts = true,
+        LayoutRules = new(Gameplay.PlayerLayouts.Green, Waddamburo.Editor.EffectsEditorSession.GreenFourThree, (GameplayVisual)~0),
         JoinsThroughEntry = true,
         FolderFirst = true,
         RollBoard = true,

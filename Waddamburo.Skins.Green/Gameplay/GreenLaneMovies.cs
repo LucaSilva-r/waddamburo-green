@@ -20,7 +20,7 @@ public sealed class GreenLaneMovies : ILaneMovies
         _movies = new GameplayGameMovies(layers["lane_obi"].Player, layers["lane_hit"].Player, layers["lane_hit_effect"].Player);
     }
 
-    public void SetHiddenVisuals(Game.Flow.GreenVisual hidden) => _movies.SetHiddenVisuals(hidden);
+    public void SetHiddenVisuals(Game.Flow.GameplayVisual hidden) => _movies.SetHiddenVisuals(hidden);
 
     public void State(string name, LumenHostValue value) => _movies.State(name, value);
 
