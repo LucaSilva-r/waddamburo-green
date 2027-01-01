@@ -53,6 +53,8 @@ internal sealed class GreenModule : FrontendModule
 
     public override string? DonRoot(ArcadeSettings arcade, string? greenDonRoot) => greenDonRoot;
 
+    public override void Closed() => (Waddamburo.Skins.Green.Art.NutData.Cached, Waddamburo.Skins.Green.Art.NutData.Overridden) = (null, null);
+
     public override void SetUpDon(GameShell shell)
     {
         if (shell.Skin is GreenSkin skin)
