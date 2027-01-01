@@ -2687,9 +2687,11 @@ class GreenListLogic {
             // Reversed back to the original row. Restore its folder edges and badges.
             this.dir = 0;
             this.shiftBoards(true);
+            this.slot(CENTER).iconAway();
         } else if (Math.abs(this.offset) >= 0.99999) {
             Wd.request("sound.play", "ui.ka", this.root.joined(0) ? 1 : 2);
             this.shiftBoards(true);
+            this.slot(CENTER).iconAway();
             this.offset = 0;
         } else {
             this.slidePhase(this.offset);
@@ -3687,6 +3689,11 @@ class GreenBoard extends MovieClip {
         if (this.state != "music") return;
         this.accessory_._alpha = 100;
         this.accessory_.gotoAndPlay(arriving ? "frame_in" : "frame_out");
+    }
+
+    // The board in the centre: its crown and badges stay in until it is left again.
+    function iconAway() {
+        if (this.state == "music") this.accessory_.gotoAndStop("frame_out_end");
     }
 
     function Startup(label) {}
