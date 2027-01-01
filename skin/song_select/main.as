@@ -2471,7 +2471,8 @@ class GreenListLogic {
     function rollStars(c) {
         var detail = this.clip().musicDetail_;
         var rows = [detail.easy, detail.normal, detail.hard, detail.mania];
-        for (var i = 0; i < (this.root.showOni() ? 4 : 3); i++) rows[i].show(1 + Math.floor(Math.random() * 10), c, i);
+        var most = [5, 7, 8, 10];   // no official chart has more stars than this on its course
+        for (var i = 0; i < (this.root.showOni() ? 4 : 3); i++) rows[i].show(1 + Math.floor(Math.random() * most[i]), c, i);
     }
 
     // An osu! set's song box: its first four charts on Oni columns (copies of the oni one), named and starred.
