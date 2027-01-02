@@ -25,6 +25,6 @@ public sealed class GreenGameplaySkin : IGameplaySkin
     /// <summary>Don-chan's 3D presentation (null without Green's Don data: no character).</summary>
     public IDonPresentationController? Don { get; set; }
 
-    public ILaneCharacter? Character(LumenSceneLayer layer, int lane, bool stage,
+    public ILaneCharacter? Character(LumenSceneLayer layer, int lane, bool stage, bool dan,
         (LumenPlayer Balloon, LumenPlayer? Kusudama) overlays) => Don is { } don ? new TaikoDonPresentation(don, layer, lane, stage, overlays) : null;
 }
