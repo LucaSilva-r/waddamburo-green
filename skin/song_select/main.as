@@ -1629,6 +1629,15 @@ class GreenStars {
         }
     }
 
+    // Back from a song picked in the folder: it is open, listing what was chosen.
+    function resume() {
+        var shown = Wd.get("stars.shown");
+        if (shown == undefined) return;
+        this.type = this.course = Math.min(3, Math.floor(shown / 10));
+        this.star = shown % 10 + 1;
+        this.filled = this.pick();
+    }
+
     function hide() {
         this.root.courseStar_._visible = false;
         this.hideNumbers();
@@ -2844,6 +2853,7 @@ class GreenListLogic {
         if (this.entries.length == 0) return; // ponytail: no songs at all; the engine's notices say where songs go
         if (then == "start") {
             this.root.refreshIcons();
+            this.root.stars.resume();
             var startFolder = Wd.get("select.startFolder");
             var startSong = Wd.get("select.startSong");
             if (startFolder != undefined && startSong != undefined && startSong >= 0) {

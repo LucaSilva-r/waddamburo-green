@@ -184,6 +184,8 @@ public sealed class SongSelectSessionTests
         Assert.Equal(SongSelectCatalogView.RecommendLabel, view.Categories[^1].AuthoredLabel);
         Assert.Equal(16 | 2 | 1, (int)view.Categories[view.RollCategory].Presentation); // FLAG_ROLL_MUSIC, as the developer setup
         Assert.Single(view.Categories[view.RollCategory].Songs);
+        Assert.Equal(new CourseStarChoice((int)TaikoCourse.Oni, 8, 0, 0), view.CourseStarOf(folder));
+        Assert.Null(view.CourseStarOf(folder + 1));
         view.SelectCourseStar((int)TaikoCourse.Easy, 3);
         Assert.Empty(view.Categories[folder].Songs);
     }
